@@ -1,45 +1,77 @@
-# Jalali Calendar Switch for Odoo 18
+<div dir="rtl" align="right">
 
-Per-user switch that shows the Odoo **Calendar view** in Jalali (Persian)
-dates: day numbers, weekday headers and month/year titles. Stored dates stay
-Gregorian — only the display changes. Date fields in forms are not converted.
+# تقویم جلالی برای اودو ۱۸
 
-## Install
+**کلید تقویم جلالی (Jalali Calendar Switch)** یک افزونهٔ کوچک برای اودو ۱۸ است که نمای تقویم را برای هر کاربر، جداگانه، جلالی می‌کند.
 
-1. Copy the `jalali_calendar_switch` folder from this repository into your
-   Odoo addons path (the folder name must stay exactly
-   `jalali_calendar_switch`).
-2. Restart Odoo and update the apps list
-   (Apps → Update Apps List, developer mode on).
-3. Install **Jalali Calendar Switch**.
+در شرکت‌های ایرانی معمولاً یک نفر با تاریخ شمسی راحت است و نفر بعدی با میلادی. این افزونه هر دو را راضی نگه می‌دارد: هر کاربر از تنظیمات خودش انتخاب می‌کند تقویم را جلالی ببیند یا میلادی، بدون اینکه روی بقیه اثری بگذارد.
 
-Or from the command line:
+تاریخ‌ها در دیتابیس همان میلادی می‌مانند؛ فقط چیزی که کاربر روی صفحه می‌بیند عوض می‌شود. پس هیچ داده‌ای جابه‌جا یا خراب نمی‌شود.
+
+## امکانات
+
+- کلید «Use Jalali Calendar» در تنظیمات هر کاربر (Preferences)
+- شمارهٔ روزها در نمای تقویم به تاریخ جلالی
+- نام روزهای هفته و عنوان ماه، هفته، روز و سال به فارسی؛ مثلاً «۲۹ آذر ۱۴۰۵»
+- انتخاب شخصی است: روشن‌کردن آن برای یک کاربر، تقویم بقیه را تغییر نمی‌دهد
+- تبدیل تاریخ با الگوریتم داخلی انجام می‌شود؛ به کتابخانهٔ بیرونی نیازی نیست
+- نوشته‌شده با سبک اودو ۱۸ (بدون moment)
+
+## اسکرین‌شات
+
+<!-- اسکرین‌شات کلید تنظیمات و نمای تقویم جلالی به‌زودی اینجا اضافه می‌شود. -->
+
+## نصب
+
+۱. پوشهٔ `jalali_calendar_switch` را از این مخزن بردارید و در مسیر افزونه‌های اودو (addons path) کپی کنید. نام پوشه باید دقیقاً همین بماند: `jalali_calendar_switch`
+
+۲. اودو را ری‌استارت کنید.
+
+۳. حالت توسعه‌دهنده (Developer Mode) را روشن کنید و از بخش Apps گزینهٔ **Update Apps List** را بزنید تا افزونهٔ جدید دیده شود.
+
+۴. افزونهٔ **Jalali Calendar Switch** را نصب کنید.
+
+اگر ترجیح می‌دهید از خط فرمان نصب کنید:
+
+</div>
 
 ```bash
 odoo-bin -d <your-db> -i jalali_calendar_switch --stop-after-init
 ```
 
-## Usage
+<div dir="rtl" align="right">
 
-1. Open **My Profile → Preferences**.
-2. Turn on **Use Jalali Calendar** and save.
-3. Reload the page. Open any Calendar view (e.g. Calendar app): day numbers
-   and titles are now Jalali, e.g. «۲۹ آذر ۱۴۰۵».
+## استفاده
 
-Each user controls their own switch; other users keep Gregorian dates.
+۱. از منوی کاربری، **My Profile** و بعد **Preferences** را باز کنید.
 
-## Screenshots
+۲. گزینهٔ **Use Jalali Calendar** را روشن کنید و ذخیره کنید.
 
-<!-- TODO: add screenshots of the toggle and the Jalali calendar view -->
+۳. صفحه را یک بار تازه کنید (Refresh) و نمای تقویم را باز کنید؛ مثلاً اپ Calendar. شمارهٔ روزها و عنوان‌ها حالا جلالی و فارسی‌اند.
 
-## How it works
+هر وقت خواستید به میلادی برگردید، همان کلید را خاموش کنید.
 
-- `use_jalali_calendar` boolean on `res.users`, editable in Preferences.
-- The flag reaches the browser through `ir.http.session_info()`.
-- The calendar renderer and controller are patched with Odoo 18
-  `@odoo-module` JS (no moment); conversion uses a small built-in
-  Gregorian↔Jalali algorithm.
+## محدودیت‌ها
 
-## License
+- فقط **نمای تقویم** جلالی می‌شود؛ فیلدهای تاریخ در فرم‌ها (مثل تاریخ سفارش یا سررسید) فعلاً تبدیل نمی‌شوند و میلادی می‌مانند.
+- برای اودو ۱۸ ساخته شده است؛ روی نسخه‌های قدیمی‌تر کار نمی‌کند.
 
-LGPL-3. Made by [Toraj Mohseni](https://torajmohseni.ir).
+## سازنده
+
+ساختهٔ [تورج محسنی](https://torajmohseni.ir) — مدیر تکنولوژی و سازندهٔ محصول.
+
+مجوز: LGPL-3
+
+</div>
+
+---
+
+## English summary
+
+**Jalali Calendar Switch** is a small Odoo 18 addon that adds a per-user
+"Use Jalali Calendar" toggle in Preferences. When enabled, the Calendar view
+shows Jalali (Persian) day numbers, weekday headers and month/year titles,
+while stored dates stay Gregorian. Date fields in forms are not converted.
+Install by copying `jalali_calendar_switch` into your addons path, updating
+the apps list and installing the module. LGPL-3, by
+[Toraj Mohseni](https://torajmohseni.ir).
