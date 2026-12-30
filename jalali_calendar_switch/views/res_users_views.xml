@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Toggle in My Profile / Preferences -->
+    <record id="view_users_form_simple_modif_jalali" model="ir.ui.view">
+        <field name="name">res.users.preferences.form.jalali</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form_simple_modif"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='preferences']" position="inside">
+                <group string="Calendar" name="jalali_calendar">
+                    <field name="use_jalali_calendar" readonly="0" widget="boolean_toggle"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Toggle in Settings / Users form, Preferences page -->
+    <record id="view_users_form_jalali" model="ir.ui.view">
+        <field name="name">res.users.form.jalali</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='preferences']//group[@name='preferences']" position="after">
+                <group string="Calendar" name="jalali_calendar">
+                    <field name="use_jalali_calendar" widget="boolean_toggle"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -317,14 +317,3 @@ Thumbs.db
 ehthumbs.db
 Thumbs.db
 
-# Test files
-test_*.html
-test_*.js
-test_*.py
-*_test.py
-*_test.js
-*_test.html
-quick_*_test.js
-comprehensive_test.js
-debug_check.py
-run_tests.py
